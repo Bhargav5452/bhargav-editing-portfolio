@@ -100,6 +100,7 @@ export default function PortfolioPage() {
         <div className="bg-white w-full h-[280px] sm:h-[480px] md:h-[620px] lg:h-[740px] overflow-hidden relative shrink-0">
           <PortfolioVideo
             src="/videos/linkspace.mp4"
+            poster="/posters/linkspace.jpg"
             className="w-full h-full object-cover block"
           />
         </div>
@@ -126,6 +127,7 @@ export default function PortfolioPage() {
         <div className="aspect-[1920/1080] relative shrink-0 w-full bg-black">
           <PortfolioVideo
             src="/videos/motion-graphics.mp4"
+            poster="/posters/motion-graphics.jpg"
             className="w-full h-full object-cover block"
           />
         </div>
@@ -140,6 +142,7 @@ export default function PortfolioPage() {
         <div className="w-full max-w-[1282px] h-auto max-h-[721px] rounded-[14px] sm:rounded-[20px] overflow-hidden shadow-2xl bg-black">
           <PortfolioVideo
             src="/videos/tedx.mp4"
+            poster="/posters/tedx.jpg"
             className="w-full h-full object-contain block mx-auto bg-black"
           />
         </div>

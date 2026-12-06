@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 
 interface PortfolioVideoProps {
   src: string;
+  poster?: string;
   className?: string;
   style?: React.CSSProperties;
   showMuteButton?: boolean;
@@ -11,6 +12,7 @@ interface PortfolioVideoProps {
 
 export default function PortfolioVideo({
   src,
+  poster,
   className = '',
   style = {},
   showMuteButton = true,
@@ -97,6 +99,7 @@ export default function PortfolioVideo({
       <video
         ref={videoRef}
         src={src}
+        poster={poster}
         muted
         loop
         playsInline
