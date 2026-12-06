@@ -1,128 +1,69 @@
-'use client';
-
-import Image from 'next/image';
-import { videos } from '@/lib/data';
-import FigmaTypewriter from '@/components/FigmaTypewriter';
-import PortfolioVideo from '@/components/PortfolioVideo';
 import HeroMonitor from '@/components/HeroMonitor';
-import AboutSection from '@/components/AboutSection';
-import MobileRestrictionScreen from '@/components/MobileRestrictionScreen';
+import IntroTitle from '@/components/IntroTitle';
+import ClientMarquee from '@/components/ClientMarquee';
+import ReelBin from '@/components/ReelBin';
+import MonitorVideo from '@/components/MonitorVideo';
+import TimelineProcess from '@/components/TimelineProcess';
+import Services from '@/components/Services';
+import ContactPanel from '@/components/ContactPanel';
+import FigmaTypewriter from '@/components/FigmaTypewriter';
+import Reveal from '@/components/Reveal';
+import { WhatsAppIcon } from '@/components/Icons';
+import { featured, whatsappLink } from '@/lib/data';
 
 export default function PortfolioPage() {
   return (
-    <>
-      {/* Mobile Restriction Screen — displayed ONLY on phones (< 768px) */}
-      <MobileRestrictionScreen />
-
-      {/* Main Portfolio Website — displayed ONLY on Desktop & Tablet (>= 768px, or mobile with "Desktop site" enabled) */}
-      <div className="hidden md:flex bg-[#111111] text-[#ffffff] min-h-screen flex-col items-center w-full selection:bg-[#e3c40a] selection:text-black">
-      
-      {/* ══════════════════════════════════════════════════════
-          1. HERO SECTION — Portfolio Editor Artwork (Monitor Panel)
-          Node 5:2 (w: 1312px, h: 672.48px, rounded: 20px)
-          ══════════════════════════════════════════════════════ */}
-      <section className="w-full flex justify-center pt-6 sm:pt-12 lg:pt-[64px] pb-6 sm:pb-[32px] px-4 bg-[#111111]">
+    <div className="v2-page">
+      {/* 1. HERO — Premiere Pro monitor artwork (unchanged) */}
+      <section className="w-full flex justify-center pt-6 sm:pt-12 lg:pt-[64px] pb-6 sm:pb-[32px] px-4">
         <HeroMonitor />
       </section>
 
-      {/* ══════════════════════════════════════════════════════
-          2. ABOUT SECTION — Bhargava Nandan
-          Node 2:2 (w: 1440px, gap: 80px, p: 64px)
-          Scroll reveal & smooth element animations
-          ══════════════════════════════════════════════════════ */}
-      <AboutSection />
+      {/* 2. Name + offer */}
+      <IntroTitle />
 
-      {/* ══════════════════════════════════════════════════════
-          3. WORK FOR SECTION (Node 21:2)
-          VIDEO 1: Linkspace Portfolio.mp4
-          Figma layout: Full width, ZERO padding, ZERO border radius
-          AUTOPLAY VIDEO with zero browser default playback chrome
-          ══════════════════════════════════════════════════════ */}
-      <section className="bg-white flex flex-col items-start overflow-hidden relative shrink-0 w-full" data-name="Work sections">
-        
-        {/* Animated Work For heading section (Node 21:3, responsive height) */}
-        <div className="bg-white flex h-auto min-h-[80px] lg:h-[109px] items-center justify-center overflow-hidden pb-3 lg:pb-[8px] pt-4 lg:pt-[32px] relative shrink-0 w-full">
-          <div className="work-for-figma-animated flex gap-3 sm:gap-[18px] h-auto lg:h-[73px] items-center relative shrink-0 cursor-default">
-            <p
-              className="text-[#1a1a1a] text-[32px] sm:text-[42px] lg:text-[52px] leading-tight lg:leading-[64px] not-italic relative shrink-0 whitespace-nowrap"
-              style={{ fontFamily: "'Arvo', serif" }}
-            >
-              Work For
-            </p>
-            <div className="relative shrink-0 size-[48px] sm:size-[60px] lg:size-[72px]">
-              <Image
-                src="/figma/linkspace-logo.png"
-                alt="Linkspace"
-                width={72}
-                height={72}
-                className="object-contain size-full"
-              />
-            </div>
-          </div>
-        </div>
+      {/* 3. Client strip */}
+      <ClientMarquee />
 
-        {/* Video 1: Node 26:18 Portfolio video section (responsive height: 280px on phone, 740px on desktop) */}
-        <div className="bg-white w-full h-[280px] sm:h-[480px] md:h-[620px] lg:h-[740px] overflow-hidden relative shrink-0">
-          <PortfolioVideo
-            src={videos.linkspace}
-            className="w-full h-full object-cover block"
-          />
+      {/* 4. Reels */}
+      <ReelBin />
+
+      {/* 5. Brand & event work */}
+      <section className="v2-wrap v2-section">
+        <Reveal>
+          <h2 className="v2-h2 v2-h2-solo">Brand, motion & event work</h2>
+        </Reveal>
+        <div className="v2-monitors">
+          {featured.map((f, i) => (
+            <Reveal key={f.slug} delay={i * 100} className={i === 0 ? 'v2-monitor-wide' : ''}>
+              <MonitorVideo {...f} />
+            </Reveal>
+          ))}
         </div>
       </section>
 
-      {/* ══════════════════════════════════════════════════════
-          4. MOTION GRAPHICS SECTION (Node 33:2)
-          VIDEO 2: motion graphics portfolio.mp4
-          Figma layout: Full width, ZERO padding, ZERO border radius
-          AUTOPLAY VIDEO with zero browser default playback chrome
-          ══════════════════════════════════════════════════════ */}
-      <section className="w-full flex flex-col items-center">
-        
-        {/* Banner with exact Figma typewriter animation (Node 33:2, responsive height) */}
-        <div className="bg-[#ebecef] h-[80px] sm:h-[96px] lg:h-[112.8px] overflow-hidden relative shrink-0 w-full flex items-center justify-center">
-          <FigmaTypewriter
-            text="Motion Graphics"
-            className="text-[#1a1d23] text-[clamp(32px,6.8vw,76.8px)] leading-[80px] sm:leading-[96px] lg:leading-[112.8px] font-normal tracking-tight"
-            style={{ fontFamily: "'Rokkitt', serif" }}
-          />
-        </div>
+      {/* 6. Process timeline */}
+      <TimelineProcess />
 
-        {/* Video 2: Node 40:353 aspect-[1920/1080] w-full (ZERO padding, ZERO radius, AUTOPLAY) */}
-        <div className="aspect-[1920/1080] relative shrink-0 w-full bg-black">
-          <PortfolioVideo
-            src={videos.motionGraphics}
-            className="w-full h-full object-cover block"
-          />
-        </div>
-      </section>
+      {/* 7. Services */}
+      <Services />
 
-      {/* ══════════════════════════════════════════════════════
-          5. TEDX SECTION (Node 37:314 / 42:516)
-          VIDEO 3: TedxVBIT Glimpse Final.mp4 (AUTOPLAY)
-          Figma layout: White background, 20px rounded card, 1282px max-width, padding
-          ══════════════════════════════════════════════════════ */}
-      <section className="bg-[#fefefe] h-auto lg:h-[792px] overflow-hidden relative shrink-0 w-full flex items-center justify-center py-6 sm:py-10 lg:py-[48px] px-3 sm:px-6">
-        <div className="w-full max-w-[1282px] h-auto max-h-[721px] rounded-[14px] sm:rounded-[20px] overflow-hidden shadow-2xl bg-black">
-          <PortfolioVideo
-            src={videos.tedx}
-            className="w-full h-full object-contain block mx-auto bg-black"
-          />
-        </div>
-      </section>
-
-      {/* ══════════════════════════════════════════════════════
-          6. BANNER SECTION — "Let's Work Together" Typewriter Loop
-          (Exact Figma Node 40:357 layout, responsive banner)
-          ══════════════════════════════════════════════════════ */}
-      <footer className="bg-[#ebecef] h-[80px] sm:h-[96px] lg:h-[112.8px] overflow-hidden relative shrink-0 w-full flex items-center justify-center">
+      {/* 8. Let's Work Together banner (kept from the original design) */}
+      <div className="v2-banner">
         <FigmaTypewriter
           text="Let's Work Together"
-          className="text-[#1a1d23] text-[clamp(28px,6vw,76.8px)] leading-[80px] sm:leading-[96px] lg:leading-[112.8px] font-normal tracking-tight"
+          className="v2-banner-text"
           style={{ fontFamily: "'Rokkitt', serif" }}
         />
-      </footer>
-
       </div>
-    </>
+
+      {/* 9. Contact + footer */}
+      <ContactPanel />
+
+      {/* Floating WhatsApp button on phones */}
+      <a className="v2-float-wa" href={whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <WhatsAppIcon size={28} />
+      </a>
+    </div>
   );
 }
