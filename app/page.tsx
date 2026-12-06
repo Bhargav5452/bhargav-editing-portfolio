@@ -1,128 +1,134 @@
-'use client';
-
 import Image from 'next/image';
-import { videos } from '@/lib/data';
-import FigmaTypewriter from '@/components/FigmaTypewriter';
-import PortfolioVideo from '@/components/PortfolioVideo';
-import HeroMonitor from '@/components/HeroMonitor';
-import AboutSection from '@/components/AboutSection';
-import MobileRestrictionScreen from '@/components/MobileRestrictionScreen';
+import ReelCard from '@/components/ReelCard';
+import LoopVideo from '@/components/LoopVideo';
+import { about, brand, brandWork, contact, included, reels, steps, whatsappLink } from '@/lib/data';
 
-export default function PortfolioPage() {
+function WhatsAppIcon() {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden>
+      <path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z" />
+    </svg>
+  );
+}
+
+function WhatsAppButton({ label = 'Chat on WhatsApp', light = false }: { label?: string; light?: boolean }) {
+  return (
+    <a className={`btn ${light ? 'btn-light' : ''}`} href={whatsappLink} target="_blank" rel="noopener noreferrer">
+      <WhatsAppIcon /> {label}
+    </a>
+  );
+}
+
+export default function Page() {
   return (
     <>
-      {/* Mobile Restriction Screen — displayed ONLY on phones (< 768px) */}
-      <MobileRestrictionScreen />
+      <header className="nav">
+        <div className="wrap nav-inner">
+          <a href="#top" className="logo">{brand.name}</a>
+          <a className="nav-cta" href={whatsappLink} target="_blank" rel="noopener noreferrer">
+            <WhatsAppIcon /> <span>WhatsApp</span>
+          </a>
+        </div>
+      </header>
 
-      {/* Main Portfolio Website — displayed ONLY on Desktop & Tablet (>= 768px, or mobile with "Desktop site" enabled) */}
-      <div className="hidden md:flex bg-[#111111] text-[#ffffff] min-h-screen flex-col items-center w-full selection:bg-[#e3c40a] selection:text-black">
-      
-      {/* ══════════════════════════════════════════════════════
-          1. HERO SECTION — Portfolio Editor Artwork (Monitor Panel)
-          Node 5:2 (w: 1312px, h: 672.48px, rounded: 20px)
-          ══════════════════════════════════════════════════════ */}
-      <section className="w-full flex justify-center pt-6 sm:pt-12 lg:pt-[64px] pb-6 sm:pb-[32px] px-4 bg-[#111111]">
-        <HeroMonitor />
-      </section>
-
-      {/* ══════════════════════════════════════════════════════
-          2. ABOUT SECTION — Bhargava Nandan
-          Node 2:2 (w: 1440px, gap: 80px, p: 64px)
-          Scroll reveal & smooth element animations
-          ══════════════════════════════════════════════════════ */}
-      <AboutSection />
-
-      {/* ══════════════════════════════════════════════════════
-          3. WORK FOR SECTION (Node 21:2)
-          VIDEO 1: Linkspace Portfolio.mp4
-          Figma layout: Full width, ZERO padding, ZERO border radius
-          AUTOPLAY VIDEO with zero browser default playback chrome
-          ══════════════════════════════════════════════════════ */}
-      <section className="bg-white flex flex-col items-start overflow-hidden relative shrink-0 w-full" data-name="Work sections">
-        
-        {/* Animated Work For heading section (Node 21:3, responsive height) */}
-        <div className="bg-white flex h-auto min-h-[80px] lg:h-[109px] items-center justify-center overflow-hidden pb-3 lg:pb-[8px] pt-4 lg:pt-[32px] relative shrink-0 w-full">
-          <div className="work-for-figma-animated flex gap-3 sm:gap-[18px] h-auto lg:h-[73px] items-center relative shrink-0 cursor-default">
-            <p
-              className="text-[#1a1a1a] text-[32px] sm:text-[42px] lg:text-[52px] leading-tight lg:leading-[64px] not-italic relative shrink-0 whitespace-nowrap"
-              style={{ fontFamily: "'Arvo', serif" }}
-            >
-              Work For
-            </p>
-            <div className="relative shrink-0 size-[48px] sm:size-[60px] lg:size-[72px]">
-              <Image
-                src="/figma/linkspace-logo.png"
-                alt="Linkspace"
-                width={72}
-                height={72}
-                className="object-contain size-full"
-              />
-            </div>
+      <main id="top">
+        <section className="hero wrap">
+          <p className="eyebrow">{brand.tagline}</p>
+          <h1>Talking-head reels that people watch to the end.</h1>
+          <p className="lead">
+            We edit short-form reels for doctors, coaches and educators in Telugu, Tenglish and English.
+            You record on your phone. We send back reels ready to post.
+          </p>
+          <div className="hero-ctas">
+            <WhatsAppButton />
+            <a className="btn btn-ghost" href="#work">See the reels</a>
           </div>
-        </div>
+        </section>
 
-        {/* Video 1: Node 26:18 Portfolio video section (responsive height: 280px on phone, 740px on desktop) */}
-        <div className="bg-white w-full h-[280px] sm:h-[480px] md:h-[620px] lg:h-[740px] overflow-hidden relative shrink-0">
-          <PortfolioVideo
-            src={videos.linkspace}
-            className="w-full h-full object-cover block"
-          />
-        </div>
-      </section>
+        <section id="work" className="section wrap">
+          <div className="section-head">
+            <h2>Recent reels</h2>
+            <p>Tap a reel to play it with sound.</p>
+          </div>
+          <div className="reel-grid">
+            {reels.map((r) => <ReelCard key={r.slug} reel={r} />)}
+          </div>
+        </section>
 
-      {/* ══════════════════════════════════════════════════════
-          4. MOTION GRAPHICS SECTION (Node 33:2)
-          VIDEO 2: motion graphics portfolio.mp4
-          Figma layout: Full width, ZERO padding, ZERO border radius
-          AUTOPLAY VIDEO with zero browser default playback chrome
-          ══════════════════════════════════════════════════════ */}
-      <section className="w-full flex flex-col items-center">
-        
-        {/* Banner with exact Figma typewriter animation (Node 33:2, responsive height) */}
-        <div className="bg-[#ebecef] h-[80px] sm:h-[96px] lg:h-[112.8px] overflow-hidden relative shrink-0 w-full flex items-center justify-center">
-          <FigmaTypewriter
-            text="Motion Graphics"
-            className="text-[#1a1d23] text-[clamp(32px,6.8vw,76.8px)] leading-[80px] sm:leading-[96px] lg:leading-[112.8px] font-normal tracking-tight"
-            style={{ fontFamily: "'Rokkitt', serif" }}
-          />
-        </div>
+        <section className="section wrap">
+          <div className="section-head">
+            <h2>What you get in every reel</h2>
+          </div>
+          <div className="cards">
+            {included.map((i) => (
+              <div className="card" key={i.title}>
+                <h3>{i.title}</h3>
+                <p>{i.text}</p>
+              </div>
+            ))}
+          </div>
+        </section>
 
-        {/* Video 2: Node 40:353 aspect-[1920/1080] w-full (ZERO padding, ZERO radius, AUTOPLAY) */}
-        <div className="aspect-[1920/1080] relative shrink-0 w-full bg-black">
-          <PortfolioVideo
-            src={videos.motionGraphics}
-            className="w-full h-full object-cover block"
-          />
-        </div>
-      </section>
+        <section className="section wrap">
+          <div className="section-head">
+            <h2>How it works</h2>
+          </div>
+          <ol className="steps">
+            {steps.map((s, n) => (
+              <li key={s.title}>
+                <span className="step-n">{n + 1}</span>
+                <div>
+                  <h3>{s.title}</h3>
+                  <p>{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </section>
 
-      {/* ══════════════════════════════════════════════════════
-          5. TEDX SECTION (Node 37:314 / 42:516)
-          VIDEO 3: TedxVBIT Glimpse Final.mp4 (AUTOPLAY)
-          Figma layout: White background, 20px rounded card, 1282px max-width, padding
-          ══════════════════════════════════════════════════════ */}
-      <section className="bg-[#fefefe] h-auto lg:h-[792px] overflow-hidden relative shrink-0 w-full flex items-center justify-center py-6 sm:py-10 lg:py-[48px] px-3 sm:px-6">
-        <div className="w-full max-w-[1282px] h-auto max-h-[721px] rounded-[14px] sm:rounded-[20px] overflow-hidden shadow-2xl bg-black">
-          <PortfolioVideo
-            src={videos.tedx}
-            className="w-full h-full object-contain block mx-auto bg-black"
-          />
-        </div>
-      </section>
+        <section className="section wrap">
+          <div className="section-head">
+            <h2>Brand & event work</h2>
+          </div>
+          <div className="wide-grid">
+            {brandWork.map((b) => (
+              <figure className="wide" key={b.slug}>
+                <div className="wide-frame"><LoopVideo slug={b.slug} /></div>
+                <figcaption>
+                  <strong>{b.title}</strong>
+                  <span>{b.text}</span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
 
-      {/* ══════════════════════════════════════════════════════
-          6. BANNER SECTION — "Let's Work Together" Typewriter Loop
-          (Exact Figma Node 40:357 layout, responsive banner)
-          ══════════════════════════════════════════════════════ */}
-      <footer className="bg-[#ebecef] h-[80px] sm:h-[96px] lg:h-[112.8px] overflow-hidden relative shrink-0 w-full flex items-center justify-center">
-        <FigmaTypewriter
-          text="Let's Work Together"
-          className="text-[#1a1d23] text-[clamp(28px,6vw,76.8px)] leading-[80px] sm:leading-[96px] lg:leading-[112.8px] font-normal tracking-tight"
-          style={{ fontFamily: "'Rokkitt', serif" }}
-        />
+        <section className="section wrap about">
+          <Image src={brand.portrait} alt={brand.name} width={160} height={160} className="portrait" loading="eager" />
+          <div>
+            <h2>Who's behind the edits</h2>
+            <p>{about}</p>
+          </div>
+        </section>
+
+        <section className="cta-band">
+          <div className="wrap">
+            <h2>Want reels like these for your channel?</h2>
+            <p>Send a message with what you make and how often you post. We reply the same day.</p>
+            <WhatsAppButton label="Message us on WhatsApp" light />
+          </div>
+        </section>
+      </main>
+
+      <footer className="footer wrap">
+        <span>© {new Date().getFullYear()} {brand.name}</span>
+        <a href={`mailto:${contact.email}`}>{contact.email}</a>
+        <a href={`tel:${contact.phoneDisplay.replace(/\s/g, '')}`}>{contact.phoneDisplay}</a>
       </footer>
 
-      </div>
+      <a className="float-wa" href={whatsappLink} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+        <WhatsAppIcon />
+      </a>
     </>
   );
 }

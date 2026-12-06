@@ -1,53 +1,57 @@
-// ─────────────────────────────────────────────
-//  PORTFOLIO DATA (Matched to Figma Desktop - 1)
-// ─────────────────────────────────────────────
+// All site content lives here. Edit this file to change text, reels or contact details.
 
-export const profile = {
+export const brand = {
   name: 'Bhargava Nandan',
-  role: 'Video Editor',
+  tagline: 'Reel editing studio · Hyderabad',
   portrait: '/figma/bhargava-portrait.png',
-  bio: `I'm a creative individual with a strong interest in video editing, graphic design, and digital content creation. Passionate about visual storytelling, I transform ideas into engaging visual experiences through creative editing, thoughtful design, and compelling content. I focus on combining creativity, technical skills, and attention to detail to deliver impactful work.`,
 };
 
 export const contact = {
   email: 'bhargavanandan5@gmail.com',
-  phone: '+91 93927 08841',
-  location: 'Hyderabad',
+  phoneDisplay: '+91 93927 08841',
+  whatsapp: '919392708841',
+  whatsappText: "Hi Bhargav, I saw your reels portfolio and want to talk about editing for my channel.",
 };
 
-export const education = {
-  period: '2022-2026',
-  degree: 'AI & ML',
-  institution: 'Bachelor of Technology',
+export const whatsappLink = `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappText)}`;
+
+export type Reel = {
+  slug: string;
+  title: string;
+  client: string;
+  role: string;
 };
 
-export const expertise = [
-  'Video Editing',
-  'Motion Graphics',
-  'Color Grading',
+// Talking-head reels: 9:16, files in /public/videos/<slug>.mp4 and /public/posters/<slug>.jpg
+export const reels: Reel[] = [
+  { slug: 'what_is_cancer', title: 'What is cancer?', client: 'Dr. Apoorva Kulkarni', role: 'Radiation Oncologist' },
+  { slug: 'benign_malignant', title: 'Benign vs malignant', client: 'Dr. Apoorva Kulkarni', role: 'Radiation Oncologist' },
+  { slug: 'passion_hardwork', title: 'Passion vs hard work', client: 'Manoj', role: 'MetaMind Institute' },
+  { slug: 'cough', title: 'When is a cough serious?', client: 'Dr. Apoorva Kulkarni', role: 'Radiation Oncologist' },
+  { slug: 'gut_health', title: 'Gut health', client: 'Manoj', role: 'MetaMind Institute' },
+  { slug: 'weight_loss', title: 'Weight loss', client: 'Dr. Apoorva Kulkarni', role: 'Radiation Oncologist' },
 ];
 
-export const softwares = [
-  { name: 'Premiere\nPro', code: 'Pr', bg: '#06005a', text: '#9999FF', type: 'badge' },
-  { name: 'After\nEffects', code: 'Ae', bg: '#08005a', text: '#9999FF', type: 'badge' },
-  { name: 'Davinci\nResolve', icon: 'davinci', type: 'icon' },
-  { name: 'Canva', image: '/figma/canva-logo.png', type: 'image' },
+export const included = [
+  { title: 'Hook-first cut', text: 'Pauses, retakes and slow parts removed so the first 3 seconds hold attention.' },
+  { title: 'Captions that read well', text: 'Clean animated captions in Telugu, Tenglish or English, placed so they never cover your face.' },
+  { title: 'B-roll & graphics', text: 'Visuals, text cards and simple motion graphics that explain what you are saying.' },
+  { title: 'Sound design & music', text: 'Mixed voice, subtle music and sound effects that keep the pace up.' },
+  { title: 'Ready to post', text: '1080p vertical export for Instagram Reels, YouTube Shorts and WhatsApp.' },
+  { title: 'Two revision rounds', text: 'Tell us what to change and we fix it, twice, at no extra cost.' },
 ];
 
-export const interests = [
-  'Content Creator',
-  'Marketing',
-  'AI',
+export const steps = [
+  { title: 'Send your raw footage', text: 'Record on your phone and share the clips on WhatsApp or Google Drive.' },
+  { title: 'We edit', text: 'You get the first cut back in 2–3 days.' },
+  { title: 'Review and post', text: 'Ask for changes, approve, and post.' },
 ];
 
-export const languages = [
-  'English',
-  'Hindi',
-  'Telugu',
+// Wider brand & event work (16:9)
+export const brandWork = [
+  { slug: 'linkspace', title: 'Linkspace Design', text: 'Brand content for an interior design studio.' },
+  { slug: 'motion-graphics', title: 'Motion graphics', text: 'Animated titles and explainer graphics.' },
+  { slug: 'tedx', title: 'TEDx VBIT', text: 'Event highlight film.' },
 ];
 
-export const videos = {
-  linkspace: '/videos/linkspace.mp4',
-  motionGraphics: '/videos/motion-graphics.mp4',
-  tedx: '/videos/tedx.mp4',
-};
+export const about = `I'm Bhargav, a video editor in Hyderabad. I edit talking-head reels for doctors, coaches and educators, so experts can post consistently without learning editing. You record, and we turn it into reels people actually watch to the end.`;
